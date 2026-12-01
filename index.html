@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Haifeng Wang — Pre-owned Luxury Watch Supplier | SHIJI Luxury</title>
+<meta name="description" content="Haifeng Wang (王海峰) — pre-owned luxury watch supplier, SHIJI Luxury, based in Wuhan, China. Own inventory + sourcing by model for overseas dealers. Contact via WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --green:#00ff41;
+    --green-hi:#8affab;
+    --green-dim:#00c832;
+    --green-mute:#4d8a58;
+    --ink:#d9ffe0;
+    --ink-dim:#83b98c;
+    --line:#173d1b;
+    --line-hi:#2a6b31;
+    --panel:rgba(4,14,5,.9);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    line-height:1.6; overflow-x:hidden;
+  }
+  .cn{font-family:"Noto Sans SC","JetBrains Mono",sans-serif}
+  #rain{position:fixed; inset:0; width:100%; height:100%; z-index:0; opacity:.16; pointer-events:none}
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      linear-gradient(rgba(0,255,65,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,65,.045) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse at 50% 30%, black 30%, transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%, black 30%, transparent 78%);
+  }
+  .scan{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.45;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px)}
+  .vig{position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.88) 100%)}
+
+  .wrap{position:relative; z-index:2; max-width:920px; margin:0 auto; padding:0 20px 56px}
+
+  /* side rails (desktop) */
+  .rail{position:fixed; top:0; bottom:0; z-index:2; writing-mode:vertical-rl; font-size:11px;
+    letter-spacing:.42em; color:var(--green-mute); text-transform:uppercase; padding:18px 0; pointer-events:none}
+  .rail.l{left:10px} .rail.r{right:10px; transform:rotate(180deg)}
+  @media(max-width:1100px){.rail{display:none}}
+
+  /* HUD top bar */
+  .hud{
+    display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; justify-content:space-between;
+    padding:16px 0 12px; border-bottom:1px solid var(--line);
+    font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-dim);
+  }
+  .hud .sig{color:var(--green); font-weight:700}
+  .hud .live{display:inline-flex; align-items:center; gap:8px}
+  .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25}}
+  .hud a{color:var(--green); text-decoration:none; min-height:36px; display:inline-flex; align-items:center; padding:0 4px}
+  .hud a:hover{text-decoration:underline; text-underline-offset:4px}
+
+  /* Hero */
+  .hero{padding:46px 0 8px; position:relative}
+  .tagline{display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:20px}
+  .tagline .chip{border:1px solid var(--line-hi); color:var(--green); padding:5px 10px; background:rgba(0,0,0,.6)}
+  h1{
+    margin:0; font-weight:800; line-height:.92; letter-spacing:-.01em; text-transform:uppercase;
+    font-size:clamp(46px, 10.5vw, 96px); color:#fff; position:relative;
+    text-shadow:0 0 14px rgba(0,255,65,.28);
+  }
+  h1 .glitch{position:relative; display:inline-block}
+  .name-cn{margin-top:16px; font-size:clamp(20px,4vw,30px); font-weight:700; color:var(--green); letter-spacing:.5em}
+  .typed{
+    margin:24px 0 0; font-size:clamp(15px,2.5vw,19px); max-width:660px; color:var(--ink); min-height:3.2em;
+  }
+  .typed .cursor{display:inline-block; width:10px; height:1.05em; background:var(--green); vertical-align:text-bottom; margin-left:3px; animation:blink 1.2s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .typed strong{color:var(--green-hi)}
+  .hero-sub{margin:6px 0 0; color:var(--ink-dim); font-size:13.5px; max-width:660px}
+  .hero-sub .cn{color:var(--green-mute)}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+  .btn{
+    min-height:52px; display:inline-flex; align-items:center; gap:10px; padding:0 22px;
+    text-decoration:none; font-weight:800; font-size:14.5px; letter-spacing:.03em; transition:.15s;
+    clip-path:polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+  .btn-wa{background:var(--green); color:#000; box-shadow:0 0 26px rgba(0,255,65,.35)}
+  .btn-wa:hover{background:var(--green-hi); box-shadow:0 0 36px rgba(0,255,65,.55)}
+  .btn-ghost{background:rgba(0,0,0,.75); color:var(--green); border:1px solid var(--green-dim)}
+  .btn-ghost:hover{border-color:var(--green); background:var(--panel)}
+
+  /* ID file */
+  .idfile{
+    margin-top:38px; border:1px solid var(--line-hi); background:var(--panel); position:relative;
+    clip-path:polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  }
+  .idfile-head{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:11px 16px; border-bottom:1px dashed var(--line-hi); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-dim)}
+  .idfile-head b{color:var(--green)}
+  .idfile-body{padding:18px 16px 20px; display:grid; grid-template-columns:repeat(2,1fr); gap:14px 28px}
+  @media(max-width:600px){.idfile-body{grid-template-columns:1fr}}
+  .field .k{font-size:10.5px; letter-spacing:.22em; color:var(--green-mute); text-transform:uppercase}
+  .field .v{font-size:16px; font-weight:700; color:#fff; margin-top:2px}
+  .field .v small{display:block; font-size:12.5px; font-weight:400; color:var(--ink-dim)}
+  .field .v .ok{color:var(--green)}
+
+  /* ticker */
+  .ticker{
+    margin-top:38px; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden; white-space:nowrap; padding:10px 0; background:rgba(0,0,0,.65);
+  }
+  .ticker-track{display:inline-block; animation:tick 55s linear infinite; font-size:13px; letter-spacing:.18em; color:var(--ink-dim); text-transform:uppercase}
+  .ticker-track b{color:var(--green); font-weight:700}
+  @keyframes tick{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+  /* sections */
+  section{margin-top:54px}
+  .sec-head{display:flex; align-items:center; gap:14px; margin-bottom:20px}
+  .sec-head .idx{
+    font-size:12px; color:#000; background:var(--green); font-weight:800; padding:4px 8px;
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);
+  }
+  h2{margin:0; font-size:clamp(20px,3.4vw,26px); font-weight:800; color:#fff; text-transform:uppercase; letter-spacing:.04em}
+  h2 .cn{font-size:.62em; color:var(--green-mute); letter-spacing:.2em; margin-left:10px; font-weight:500}
+  .sec-head .rule{flex:1; height:1px; background:linear-gradient(90deg, var(--line-hi), transparent)}
+
+  .ops{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:760px){.ops{grid-template-columns:1fr}}
+  .op{
+    border:1px solid var(--line); background:var(--panel); padding:22px 20px; position:relative;
+    clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  }
+  .op .num{font-size:34px; font-weight:800; color:transparent; -webkit-text-stroke:1px var(--green-dim); line-height:1}
+  .op h3{margin:12px 0 8px; font-size:15.5px; color:var(--green-hi); text-transform:uppercase; letter-spacing:.05em}
+  .op p{margin:0; font-size:13.5px; color:var(--ink-dim); line-height:1.75}
+  .op p b{color:var(--ink)}
+
+  .protocol{border:1px solid var(--line); background:rgba(2,8,3,.92)}
+  .protocol ol{list-style:none; margin:0; padding:0; counter-reset:step}
+  .protocol li{
+    display:flex; gap:16px; padding:18px; border-bottom:1px dashed var(--line); align-items:flex-start;
+  }
+  .protocol li:last-child{border-bottom:none}
+  .protocol .cmd{color:var(--green); font-weight:800; white-space:nowrap; font-size:13px; padding-top:2px}
+  .protocol .txt b{color:#fff; display:block; font-size:15px}
+  .protocol .txt span{color:var(--ink-dim); font-size:13.5px}
+
+  /* contact deck */
+  .deck{display:grid; gap:12px}
+  .chan{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
+    border:1px solid var(--line-hi); background:var(--panel); padding:18px;
+    clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+  .chan.main{border-color:var(--green); box-shadow:0 0 24px rgba(0,255,65,.14) inset, 0 0 18px rgba(0,255,65,.12)}
+  .chan .label{font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--green-mute)}
+  .chan .value{font-size:clamp(17px,3.4vw,21px); font-weight:800; color:#fff; word-break:break-all}
+  .chan .value small{display:block; font-size:12px; font-weight:400; color:var(--ink-dim); word-break:normal; overflow-wrap:break-word}
+  .act{
+    min-height:48px; padding:0 18px; display:inline-flex; align-items:center; gap:8px;
+    font-family:inherit; font-size:13.5px; font-weight:800; cursor:pointer; text-decoration:none;
+    background:transparent; border:1px solid var(--green); color:var(--green); transition:.15s;
+  }
+  .act:hover{background:var(--green); color:#000}
+  .act.solid{background:var(--green); color:#000}
+  .act.solid:hover{background:var(--green-hi)}
+  .copied{font-size:12.5px; color:var(--green-hi); min-height:20px; margin:10px 0 0}
+  .note{color:var(--ink-dim); font-size:13.5px; margin-top:14px; max-width:640px}
+  .note .cn{color:var(--green-mute)}
+
+  footer{
+    margin-top:58px; padding-top:18px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between;
+    font-size:11.5px; letter-spacing:.08em; color:var(--green-mute); text-transform:uppercase;
+  }
+  footer b{color:var(--green)}
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track,.pulse,h1 .glitch::before,h1 .glitch::after{animation:none}
+    .typed .cursor{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<div class="rail l" aria-hidden="true">SHIJI Luxury — Pre-owned Watches — Wuhan CN</div>
+<div class="rail r" aria-hidden="true">Dealer Network — B2B Only Channel — Authentic Only</div>
+
+<div class="wrap">
+  <div class="hud">
+    <span><span class="sig">SHIJI://</span>HAIFENG.WANG</span>
+    <span class="live"><span class="pulse" aria-hidden="true"></span> ONLINE — WUHAN, CN <span id="clock">--:--:-- CST</span></span>
+    <a href="#contact">OPEN CHANNEL ↓</a>
+  </div>
+
+  <header class="hero">
+    <div class="tagline">
+      <span class="chip">Digital Business Card</span>
+      <span>Transmission 001 // For overseas dealers</span>
+      <span>30.59°N · 114.30°E</span>
+    </div>
+
+    <h1><span class="glitch" data-text="Haifeng Wang">Haifeng Wang</span></h1>
+    <div class="name-cn cn">王 海 峰</div>
+
+    <p class="typed" aria-label="Tell me the watch you want — the brand, the model, the reference — and I will find it for you in China. Sourcing by model, plus our own inventory.">
+      <span id="typeText"></span><span class="cursor" aria-hidden="true"></span>
+    </p>
+    <p class="hero-sub"><b style="color:var(--green-hi)">You name the watch, I hunt it down.</b> Send me the model or reference you're looking for and I'll source it in China for you — that's the core of what I do, on top of our own inventory. I'm Haifeng Wang, a pre-owned luxury watch supplier from Henan, based in <b style="color:var(--ink)">Wuhan, China</b>, working with overseas dealers. <span class="cn">你说想要什么表，我在中国帮你找 —— 按型号调货 + 自有库存。</span></p>
+
+    <div class="cta-row">
+      <a class="btn btn-wa" href="https://wa.me/8618971675875?text=Hi%20Haifeng%2C%20I%27m%20a%20watch%20dealer.%20Please%20send%20me%20your%20latest%20stock." target="_blank" rel="noopener">▶ Message me on WhatsApp</a>
+      <a class="btn btn-ghost" href="#file">Read the file ↓</a>
+    </div>
+
+    <div class="idfile" id="file">
+      <div class="idfile-head"><span><b>ID_FILE</b> — SUBJECT PROFILE</span><span>ACCESS: PUBLIC</span></div>
+      <div class="idfile-body">
+        <div class="field"><div class="k">Name</div><div class="v">Haifeng Wang <small><span class="cn">王海峰</span> · SHIJI Luxury <span class="cn">时迹</span></small></div></div>
+        <div class="field"><div class="k">Base</div><div class="v">Wuhan, China <small>From Henan · Working with dealers worldwide</small></div></div>
+        <div class="field"><div class="k">Role</div><div class="v">Pre-owned Luxury Watch Supplier <small>B2B — dealers first, collectors welcome</small></div></div>
+        <div class="field"><div class="k">Status</div><div class="v"><span class="ok">● OPEN</span> <small>New stock comes in regularly — ask for the latest list</small></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Focus: <b>Rolex</b> · <b>Patek Philippe</b> · <b>Audemars Piguet</b> · <b>Richard Mille</b> · <b>A. Lange &amp; Söhne</b> · <b>Cartier</b> · <b>Vacheron Constantin</b> · Mid-range brands when the price is right · Authentic only ·&nbsp;</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="idx">01</span><h2>What I Do <span class="cn">业务</span></h2><span class="rule"></span></div>
+    <div class="ops">
+      <article class="op">
+        <div class="num">01</div>
+        <h3>Sourcing by Model — Core Service</h3>
+        <p><b>Tell me the watch you want</b> — brand, model, reference — and I'll find it for you in China through our procurement network, working to your target price. If I can't get it right, I'll tell you straight.</p>
+      </article>
+      <article class="op">
+        <div class="num">02</div>
+        <h3>Own Inventory</h3>
+        <p>Pieces we hold ourselves, ready to go. Ask me what's in stock right now and I'll send the <b>current list with real photos and videos</b> — no stock pictures, no recycled listings.</p>
+      </article>
+      <article class="op">
+        <div class="num">03</div>
+        <h3>Dealer Terms</h3>
+        <p>Built for trade: <b>dealer pricing, honest condition reports</b>, full-set details up front. Shipments from Hong Kong or mainland China, USD wire accepted. Authentic pieces only — always.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="idx">02</span><h2>How It Works <span class="cn">流程</span></h2><span class="rule"></span></div>
+    <div class="protocol">
+      <ol>
+        <li><span class="cmd">$ send_model</span><div class="txt"><b>Send me the reference you need</b><span>WhatsApp or Instagram DM — model number is enough to start.</span></div></li>
+        <li><span class="cmd">$ check_stock</span><div class="txt"><b>I check stock &amp; sourcing options</b><span>You get real photos, a video, year / condition / set details — anything unconfirmed, I mark as unconfirmed.</span></div></li>
+        <li><span class="cmd">$ confirm_deal</span><div class="txt"><b>We agree the price, then ship</b><span>USD wire transfer. Shipped from Hong Kong or mainland China, tracked end to end.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="idx">03</span><h2>Open a Channel <span class="cn">联系</span></h2><span class="rule"></span></div>
+    <div class="deck">
+      <div class="chan main">
+        <div><div class="label">WhatsApp — Fastest reply</div><div class="value">+86 189 7167 5875<small>Tap through and send me a model — I reply personally</small></div></div>
+        <a class="act solid" href="https://wa.me/8618971675875?text=Hi%20Haifeng%2C%20I%27m%20a%20watch%20dealer.%20Please%20send%20me%20your%20latest%20stock." target="_blank" rel="noopener">Start chat →</a>
+      </div>
+      <div class="chan">
+        <div><div class="label">Instagram — Daily stock &amp; reels</div><div class="value">@wanghaifeng9793</div></div>
+        <a class="act" href="https://www.instagram.com/wanghaifeng9793/" target="_blank" rel="noopener">Open IG →</a>
+      </div>
+      <div class="chan">
+        <div><div class="label">WeChat <span class="cn">微信</span></div><div class="value">whf412828</div></div>
+        <button class="act" type="button" id="copyWechat">Copy ID</button>
+      </div>
+    </div>
+    <p class="copied" id="copyMsg" aria-live="polite"></p>
+    <p class="note">Dealer enquiries welcome. Tell me what you're hunting — a single reference or a regular supply line — and I'll come back with what's actually available. <span class="cn">只做正品，欢迎同行交流。</span></p>
+  </section>
+
+  <footer>
+    <span><b>SHIJI Luxury</b> <span class="cn">时迹</span> — Haifeng Wang</span>
+    <span>Wuhan · China</span>
+    <span>© 2026 — END OF TRANSMISSION_</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* Matrix rain */
+  var canvas = document.getElementById('rain');
+  var ctx = canvas.getContext('2d');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chars = 'アイウエオカキクケコサシスセソタチツテト0123456789$+-*/=<>SHIJI時跡';
+  var fontSize = 15, columns = 0, drops = [];
+  function resize(){
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    columns = Math.floor(canvas.width / fontSize); drops = [];
+    for(var i=0;i<columns;i++) drops[i] = Math.floor(Math.random()*-60);
+  }
+  resize(); window.addEventListener('resize', resize);
+  function draw(){
+    ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.font = fontSize + 'px monospace';
+    for(var i=0;i<columns;i++){
+      var ch = chars[Math.floor(Math.random()*chars.length)];
+      var x = i*fontSize, y = drops[i]*fontSize;
+      ctx.fillStyle = (Math.random() > 0.985) ? '#7fd98f' : '#00c832';
+      ctx.fillText(ch, x, y);
+      if(y > canvas.height && Math.random() > 0.985) drops[i] = Math.floor(Math.random()*-30);
+      drops[i]++;
+    }
+  }
+  if(reduced){ ctx.fillStyle='#000'; ctx.fillRect(0,0,canvas.width,canvas.height); draw(); }
+  else { setInterval(draw, 90); }
+
+  /* Wuhan clock (UTC+8) */
+  var clock = document.getElementById('clock');
+  function tickClock(){
+    try{
+      var s = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Shanghai',hour12:false});
+      clock.textContent = s + ' CST';
+    }catch(e){
+      var d = new Date(Date.now()+8*3600*1000);
+      clock.textContent = ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)+':'+('0'+d.getUTCSeconds()).slice(-2)+' CST';
+    }
+  }
+  tickClock(); setInterval(tickClock, 1000);
+
+  /* Core line types in once, then stays put — the message never disappears */
+  var coreLine = 'Tell me the watch you want — I\u2019ll find it in China.';
+  var target = document.getElementById('typeText');
+  if(reduced){
+    target.textContent = coreLine;
+  } else {
+    var ci = 0;
+    function type(){
+      ci++;
+      target.textContent = coreLine.slice(0, ci);
+      if(ci < coreLine.length) setTimeout(type, 34);
+    }
+    type();
+  }
+
+  /* Duplicate ticker content for seamless loop */
+  var track = document.getElementById('tickerTrack');
+  track.innerHTML += track.innerHTML;
+
+  /* Copy WeChat */
+  var btn = document.getElementById('copyWechat');
+  var msg = document.getElementById('copyMsg');
+  btn.addEventListener('click', function(){
+    var text = 'whf412828';
+    function done(){ msg.textContent = '> COPIED: whf412828 — paste it in WeChat to add me'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(e){ msg.textContent = '> WeChat ID: whf412828 — please add it manually'; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
